@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Homemade Pure Veg Food in Coimbatore – Daily Meals, Catering &amp; Dine-In | Tickling Tummy</title>
+<meta name="description" content="Tickling Tummy serves homemade vegetarian food across Coimbatore. From daily meals, subscriptions, and event catering to Sunday dine-ins—fresh, pure, and made with love.">
+<meta name="keywords" content="Homemade vegetarian food Coimbatore, Pure veg meals Coimbatore, Daily meal subscription Coimbatore, Veg catering Coimbatore, Sunday dine-in Coimbatore, Tickling Tummy, Homemade lunch dinner Coimbatore, Vegetarian catering services, Healthy homemade food Coimbatore">
+
+    <!-- Stylesheets -->
+    <link href="assets/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link href="assets/css/responsive.css" rel="stylesheet">
+
+
+    
+    
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Tickling Tummy",
+    "image": "https://ticklingtummy.com/images/tickling_tummy_homemade_food_coimbatore_logo.svg",
+    "url": "https://ticklingtummy.com",
+    "telephone": "+919385000111",
+    "email": "ticklingtummy.cbe@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "103, West Periasamy Rd, Vincent Colony, R.S. Puram",
+      "addressLocality": "Coimbatore",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "641002",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.facebook.com/tickling.tummy?rdid=5gcMeJThe5kCS6jl&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F16rD3zZNRy%2F#",
+      "https://www.instagram.com/tickling.tummy/?igsh=dmlwM29pNjc4a3Fw#"
+    ]
+  }
+  </script>
+
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+
+
+      <script src="/assets/js/jquery.js"></script>
+    <script src="/assets/js/popper.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/jquery-ui.js"></script>
+    <script src="/assets/js/jquery.fancybox.js"></script>
+    <script src="/assets/js/swiper.js"></script>
+    <script src="/assets/js/owl.js"></script>
+    <script src="/assets/js/appear.js"></script>
+    <script src="/assets/js/wow.js"></script>
+    <script src="/assets/js/parallax.min.js"></script>
+    <script src="/assets/js/custom-script.js"></script>
+
+
+    <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
+
+
+                                    <script>
+(function () {
+  const form = document.querySelector('form[action="save_reservation.php"]');
+  if (!form) return;
+
+  let formHovered = false;
+  let messageStart = null;
+  const MIN_TIME = 5000; // 4 seconds
+
+  // Detect mouse hover into form
+  form.addEventListener('mouseenter', () => { formHovered = true; }, { once: true });
+
+  // Detect user starts typing in message field
+  const messageField = form.querySelector('textarea[name="message"]');
+  if (messageField) {
+    messageField.addEventListener('input', () => {
+      if (!messageStart) messageStart = Date.now();
+    });
+  }
+
+  // On submit check
+  form.addEventListener('submit', function (e) {
+    const now = Date.now();
+    const elapsed = messageStart ? now - messageStart : 0;
+
+    if (!formHovered) {
+      e.preventDefault();
+      alert('Please interact with the form before submitting.');
+      return false;
+    }
+
+    if (elapsed < MIN_TIME) {
+      e.preventDefault();
+      alert('Please spend at least few seconds writing your message.');
+      return false;
+    }
+  });
+})();
+</script>
+
+
+
+<script>
+  // WAIT until DOM is ready
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.querySelector('.carousel-wrap');
+    const carousel = wrap.querySelector('.why-carousel');
+    const btnLeft = wrap.querySelector('.scroll-btn.left');
+    const btnRight = wrap.querySelector('.scroll-btn.right');
+
+    // Clone nodes for seamless effect (clone each child once)
+    const originalItems = Array.from(carousel.children);
+    originalItems.forEach(node => {
+      carousel.appendChild(node.cloneNode(true));
+    });
+
+    // Variables
+    let baseSpeed = 1; // px per frame (adjust for speed)
+    let isPaused = false;
+    let holdDir = 0; // -1 for left hold, 1 for right hold
+    let rafId = null;
+
+    // Animation loop using requestAnimationFrame for smoothness
+    function loop() {
+      if (!isPaused) {
+        // if user is holding a button, increase speed and direction
+        const step = holdDir !== 0 ? holdDir * 4.5 : baseSpeed;
+        carousel.scrollLeft += step;
+
+        // when scrolled past half (we doubled children), jump back seamlessly
+        if (carousel.scrollLeft >= carousel.scrollWidth / 2) {
+          carousel.scrollLeft -= carousel.scrollWidth / 2;
+        } else if (carousel.scrollLeft <= 0) {
+          // if scrolling backwards beyond 0, move forward by half
+          carousel.scrollLeft += carousel.scrollWidth / 2;
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+    rafId = requestAnimationFrame(loop);
+
+    // Pause on hover / focus / touch
+    carousel.addEventListener('mouseenter', () => isPaused = true);
+    carousel.addEventListener('mouseleave', () => isPaused = false);
+    carousel.addEventListener('touchstart', () => isPaused = true, { passive: true });
+    carousel.addEventListener('touchend', () => isPaused = false);
+
+    // Simple click scroll
+    btnLeft.addEventListener('click', () => {
+      carousel.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+    btnRight.addEventListener('click', () => {
+      carousel.scrollBy({ left: 300, behavior: 'smooth' });
+    });
+
+    // Hold for continuous scroll while mouse is down
+    function startHold(dir) { holdDir = dir; isPaused = false; }
+    function stopHold() { holdDir = 0; }
+
+    btnLeft.addEventListener('mousedown', () => startHold(-1));
+    btnLeft.addEventListener('mouseup', stopHold);
+    btnLeft.addEventListener('mouseleave', stopHold);
+
+    btnRight.addEventListener('mousedown', () => startHold(1));
+    btnRight.addEventListener('mouseup', stopHold);
+    btnRight.addEventListener('mouseleave', stopHold);
+
+    // Safety: stop holding when mouse up anywhere
+    window.addEventListener('mouseup', stopHold);
+    // stop rAF if page is hidden (optional)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(rafId);
+      else rafId = requestAnimationFrame(loop);
+    });
+  });
+</script>
+
+
+</body>
+
+
+
+
+</html>
